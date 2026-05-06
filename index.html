@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Médica RP</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: transparent;
+    color: white;
+}
+
+.container {
+    position: fixed;
+    top: 20%;
+    right: 20px;
+    background: rgba(0,0,0,0.85);
+    padding: 20px;
+    border-radius: 12px;
+    width: 260px;
+    display: none;
+    box-shadow: 0 0 15px rgba(0,0,0,0.5);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 55px;
+    text-align: center;
+    border-radius: 6px;
+    border: none;
+    padding: 3px;
+}
+
+.total {
+    margin-top: 15px;
+    font-size: 18px;
+    text-align: center;
+}
+
+button {
+    margin-top: 10px;
+    width: 100%;
+    padding: 6px;
+    border: none;
+    border-radius: 6px;
+    background: #00c853;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #00e676;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="calc">
+    <h2>Calculadora Médica</h2>
+
+    <div class="item">Interno (700) <input type="number" value="0" oninput="calcular()"></div>
+    <div class="item">Reanimação (700) <input type="number" value="0" oninput="calcular()"></div>
+    <div class="item">Analgésicos (1000) <input type="number" value="0" oninput="calcular()"></div>
+    <div class="item">Kit (1200) <input type="number" value="0" oninput="calcular()"></div>
+    <div class="item">Bandagem (500) <input type="number" value="0" oninput="calcular()"></div>
+
+    <div class="total">
+        Total: R$ <span id="total">0</span>
+    </div>
+
+    <button onclick="resetar()">Resetar</button>
+</div>
+
+<script>
+const valores = [700, 700, 1000, 1200, 500];
+
+function calcular() {
+    let inputs = document.querySelectorAll("input");
+    let total = 0;
+
+    inputs.forEach((input, i) => {
+        let qtd = parseInt(input.value) || 0;
+        total += qtd * valores[i];
+    });
+
+    document.getElementById("total").innerText = total;
+}
+
+function resetar() {
+    document.querySelectorAll("input").forEach(input => input.value = 0);
+    calcular();
+}
+
+// F2 abre/fecha
+document.addEventListener("keydown", function(e) {
+    if (e.key === "F2") {
+        let calc = document.getElementById("calc");
+        calc.style.display = calc.style.display === "none" ? "block" : "none";
+    }
+});
+</script>
+
+</body>
+</html>
